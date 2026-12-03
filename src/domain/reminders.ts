@@ -57,17 +57,20 @@ export interface ScheduledReminder {
   signature: string | null;
 }
 
-export interface ReminderDiff {
+export interface ReminderDiff<P extends ReminderPlan = ReminderPlan> {
   cancel: string[];
-  schedule: ReminderPlan[];
+  schedule: P[];
 }
 
 /** Minimal set of cancellations and schedules that turns `existing` into `desired`. */
-export function diffReminders(desired: readonly ReminderPlan[], existing: readonly ScheduledReminder[]): ReminderDiff {
+export function diffReminders<P extends ReminderPlan>(
+  desired: readonly P[],
+  existing: readonly ScheduledReminder[],
+): ReminderDiff<P> {
   const wanted = new Map(desired.map((p) => [p.id, p]));
   const have = new Map(existing.map((e) => [e.id, e]));
   const cancel: string[] = [];
-  const schedule: ReminderPlan[] = [];
+  const schedule: P[] = [];
   for (const e of existing) {
     const want = wanted.get(e.id);
     if (!want || want.signature !== e.signature) cancel.push(e.id);

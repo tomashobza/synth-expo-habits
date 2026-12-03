@@ -51,7 +51,7 @@
     "test:unit": "jest --selectProjects unit",
     "test:integration": "jest --selectProjects integration",
     "test:ui": "jest --selectProjects ui",
-    "doctor": "expo-doctor",
+    "doctor": "npx --yes expo-doctor",
     "build:web": "expo export --platform web --output-dir dist/web",
     "build:android": "expo export --platform android --output-dir dist/android",
     "build": "npm run build:web && npm run build:android"
