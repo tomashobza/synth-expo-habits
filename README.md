@@ -66,21 +66,21 @@ Requirements: Node 26 (see `.nvmrc`), npm 11 (`packageManager` in `package.json`
 No external services are needed: no database server, no Docker, no accounts. Everything
 runs locally; tests use an in-memory SQLite and a fake notification scheduler.
 
-| Task              | Command                    | Notes                                                                                                       |
-| ----------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Setup             | `npm ci`                   |                                                                                                             |
-| Lint              | `npm run lint`             | `expo lint` (eslint-config-expo flat config + prettier compat), zero warnings allowed                       |
-| Format check      | `npm run format:check`     | Prettier                                                                                                    |
-| Typecheck         | `npm run typecheck`        | `tsc --noEmit`, strict                                                                                      |
-| Unit tests        | `npm run test:unit`        | pure domain, i18n, reminder sync, models (`jest-expo/node`)                                                 |
-| Integration tests | `npm run test:integration` | migrations, repositories, store against real SQLite (`node:sqlite`)                                         |
-| UI tests          | `npm run test:ui`          | components and screens with `@testing-library/react-native` + expo-router testing library (`jest-expo/ios`) |
-| All tests         | `npm test`                 | runs the three jest projects                                                                                |
-| E2E               | —                          | none: device E2E (Maestro/Detox) needs native builds, which are out of scope                                |
-| Dependency check  | `npm run doctor`           | `npx expo-doctor`; **needs network** (downloads expo-doctor, queries the Expo API)                          |
-| Build (web)       | `npm run build:web`        | `expo export --platform web` → `dist/web`                                                                   |
-| Build (android)   | `npm run build:android`    | `expo export --platform android` → `dist/android` (Hermes JS bundle only)                                   |
-| Build (both)      | `npm run build`            |                                                                                                             |
+| Task              | Command                    | Notes                                                                                                                                                                  |
+| ----------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Setup             | `npm ci`                   |                                                                                                                                                                        |
+| Lint              | `npm run lint`             | `expo lint` (eslint-config-expo flat config + prettier compat), zero warnings allowed                                                                                  |
+| Format check      | `npm run format:check`     | Prettier                                                                                                                                                               |
+| Typecheck         | `npm run typecheck`        | `tsc --noEmit`, strict                                                                                                                                                 |
+| Unit tests        | `npm run test:unit`        | pure domain, i18n, reminder sync, models (`jest-expo/node`)                                                                                                            |
+| Integration tests | `npm run test:integration` | migrations, repositories, store against real SQLite (`node:sqlite`)                                                                                                    |
+| UI tests          | `npm run test:ui`          | components and screens with `@testing-library/react-native` + expo-router testing library (`jest-expo/ios`)                                                            |
+| All tests         | `npm test`                 | runs the three jest projects                                                                                                                                           |
+| E2E               | —                          | none: device E2E (Maestro/Detox) needs native builds, which are out of scope                                                                                           |
+| Dependency check  | `npm run doctor`           | `npx expo-doctor`; **needs network** (downloads expo-doctor, queries the Expo API). Do not use `npm run -s`: silent log level hides the `npm explain` output it parses |
+| Build (web)       | `npm run build:web`        | `expo export --platform web` → `dist/web`                                                                                                                              |
+| Build (android)   | `npm run build:android`    | `expo export --platform android` → `dist/android` (Hermes JS bundle only)                                                                                              |
+| Build (both)      | `npm run build`            |                                                                                                                                                                        |
 
 Running the app:
 
