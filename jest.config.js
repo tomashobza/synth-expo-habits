@@ -20,8 +20,7 @@ module.exports = {
       displayName: 'ui',
       preset: 'jest-expo/ios',
       moduleNameMapper,
-      setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-      testMatch: ['<rootDir>/src/**/__tests__/**/*.test.tsx', '<rootDir>/tests/**/*.test.tsx'],
+      testMatch: ['<rootDir>/src/**/__tests__/**/*.test.tsx'],
     },
   ],
 };
