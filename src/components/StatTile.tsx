@@ -8,6 +8,7 @@ export function StatTile({ label, value }: { label: string; value: string }) {
   const { colors, radius, spacing } = useTheme();
   return (
     <View
+      accessible
       aria-label={`${label}: ${value}`}
       style={[
         styles.tile,

@@ -7,6 +7,7 @@ export function ProgressBar({ value, label, color }: { value: number; label: str
   const clamped = Math.max(0, Math.min(1, value));
   return (
     <View
+      accessible
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
