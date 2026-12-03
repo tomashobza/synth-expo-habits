@@ -1,13 +1,14 @@
 {
   "expo": {
-    "name": "expo-habits",
+    "name": "Habits",
     "slug": "expo-habits",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.synthetics.expohabits"
     },
     "android": {
       "adaptiveIcon": {
@@ -16,11 +17,13 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "dev.synthetics.expohabits"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-router", "expo-sqlite", "expo-localization", "expo-sharing"]
+    "plugins": ["expo-router", "expo-sqlite", "expo-localization", "expo-sharing", "expo-notifications"],
+    "scheme": "expohabits"
   }
 }

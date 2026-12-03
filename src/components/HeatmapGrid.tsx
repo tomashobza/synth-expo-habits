@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useRef } from 'react';
+import { Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import type { LocalDate, Weekday } from '@/domain/date/localDate';
 import { orderedWeekdays, type Heatmap, type HeatLevel } from '@/domain/heatmap';
@@ -24,6 +25,7 @@ export function HeatmapGrid({
 }) {
   const { colors } = useTheme();
   const { t, locale } = useI18n();
+  const scroll = useRef<ScrollViewInstance>(null);
   const labels = new Map(heatmap.monthStarts.map((m) => [m.weekIndex, formatMonthShort(m.month, locale)]));
 
   return (
@@ -35,7 +37,13 @@ export function HeatmapGrid({
           </ThemedText>
         ))}
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentOffset={{ x: 10_000, y: 0 }}>
+      <ScrollView
+        ref={scroll}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        // the newest weeks are on the right; start there
+        onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })}
+      >
         <View style={{ flexDirection: 'row', gap: GAP }}>
           {heatmap.weeks.map((week, w) => (
             <View key={week[0]!.date} style={{ gap: GAP }}>
