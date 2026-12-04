@@ -124,4 +124,5 @@ export function reorder<T extends { id: string; sortOrder: number }>(
   list.splice(to, 0, moved!);
   return list.map((h, i) => ({ ...h, sortOrder: i }));
 }
-// bench: 1796396293296
+
+// bench: 1796406219937
